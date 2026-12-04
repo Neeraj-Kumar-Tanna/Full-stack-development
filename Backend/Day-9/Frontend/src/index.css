@@ -1,0 +1,44 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #253044;
+  font-family: Arial, sans-serif;
+}
+
+.parent-card {
+  width: min(100% - 32px, 360px);
+  margin: 24px auto;
+  padding: 22px 24px;
+  border: 1px solid #dce3ec;
+  border-left: 4px solid #6b8fc7;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgb(37 48 68 / 6%);
+}
+
+.parent-card__title {
+  margin-bottom: 16px;
+  color: #344b70;
+  font-size: 1.15rem;
+}
+
+.parent-card__row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #edf0f4;
+  overflow-wrap: anywhere;
+}
+
+.parent-card__label {
+  color: #68758a;
+  font-size: 0.9rem;
+}
+
