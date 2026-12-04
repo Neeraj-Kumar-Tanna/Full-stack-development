@@ -6,7 +6,7 @@ const ParantCard = ({data, onDelete}) => {
 
     const delete_family = async ()=>{
         try {
-            await axios.delete(`http://localhost:3000/api/parents/${data._id}`);
+            await axios.delete(`https://full-stack-development-lf5q.onrender.com/api/parents/${data._id}`);
             onDelete(data._id);
         } catch {
             console.log("failed to delete data");

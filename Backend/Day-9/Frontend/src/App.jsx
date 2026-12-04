@@ -11,9 +11,10 @@ const App = () => {
   const [mother , setMother] = useState("");
   const [sister , setSister] = useState("");
 
+  const pathis = "https://full-stack-development-lf5q.onrender.com";
 
   const get_parents_data = async ()=>{
-    await axios.get("http://localhost:3000/api/parents")
+    await axios.get(`${pathis}/api/parents`)
       .then((data)=>{
         setParents_data(data.data);
       })
@@ -24,7 +25,7 @@ const App = () => {
 
   const post_parents_data = async (e)=>{
     e.preventDefault();
-    await axios.post("http://localhost:3000/api/parents" , {
+    await axios.post(`${pathis}/api/parents` , {
       father,
       mother,
       sister
