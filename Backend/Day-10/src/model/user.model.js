@@ -6,7 +6,7 @@ const userSchema = mongoose.Schema({
         type : String,
         unique:[true , "the email already used"]
     },
-    password:String
+    password: String
 });
 
 const userModel = mongoose.model("user_details" , userSchema);
