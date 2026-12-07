@@ -1,13 +1,12 @@
 const mongoose = require("mongoose");
 
-const connectToDB = async ()=>{
-    await mongoose.connect(process.env.DB_URL)
-        .then(()=>{
-            console.log("connected to database");
-        })
-        .catch(()=>{
-            console.log("unable to connect to database");
-        })
-}
+const connectToDB = async () => {
+    if (!process.env.DB_URL) {
+        throw new Error("DB_URL environment variable is not set");
+    }
+
+    await mongoose.connect(process.env.DB_URL);
+    console.log("Connected to database");
+};
 
 module.exports = connectToDB;
