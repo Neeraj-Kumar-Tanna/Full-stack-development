@@ -1,0 +1,5 @@
+user -> username ,
+        email,
+        password,
+        bio,
+        profile pic
