@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 
 const postSchema = mongoose.Schema({
     caption : String,
+    photo_url : String,
     user : {
         type : mongoose.Schema.Types.ObjectId,
         ref : "users",

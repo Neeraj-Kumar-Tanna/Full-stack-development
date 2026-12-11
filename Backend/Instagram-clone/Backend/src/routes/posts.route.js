@@ -6,4 +6,4 @@ const upload = require("../midwares/upload.mid");
 
 postRoute.post("/" , upload.single("photo"), postCtrls.uploadPost);
 
-module.exports = postRoute;
+module.exports = postRoute; 
