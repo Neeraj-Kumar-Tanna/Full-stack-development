@@ -1,13 +1,19 @@
 const express = require("express");
+const multer = require("multer");
 
 const postRoute = express.Router();
 const postCtrls = require("../controllers/posts.ctrls");
-const upload = require("../midwares/upload.mid");
+// const upload = require("../midwares/upload.mid");
+const tokenValidation = require("../middlewares/tokenValidation.mid")
 
-postRoute.post("/" , upload.single("photo"), postCtrls.uploadPost);
+const upload = multer({
+    storage : multer.memoryStorage(),
+})
 
-postRoute.get("/myposts" , postCtrls.userPosts);
+postRoute.post("/" , upload.single("photo"),tokenValidation,  postCtrls.uploadPost);
 
-postRoute.get("/postDetails/:id" , postCtrls.postDetails);
+postRoute.get("/myposts" ,tokenValidation ,  postCtrls.userPosts);
+
+postRoute.get("/postDetails/:id" ,tokenValidation, postCtrls.postDetails);
 
 module.exports = postRoute;

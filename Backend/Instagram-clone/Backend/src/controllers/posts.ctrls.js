@@ -10,15 +10,8 @@ const client = new ImageKit({
 // uploading post  : /api/posts/
 async function uploadPost(req , res){
 
-    const token = req.cookies.token;
 
-    const decode = jwt.verify(token , process.env.JWT_KEY);
-
-    if(!decode){
-        return res.status(401).json({
-            message : "unautorized user",
-        })
-    }
+    const decode = req.user;
 
     if(!req.file){
         return res.status(404).json("file is not found");
@@ -44,25 +37,9 @@ async function uploadPost(req , res){
 
 }
 
-
 // fetching all posts of user /api/posts/myposts
 async function userPosts(req , res) {
-    const token = req.cookies.token;
-
-    if(!token){
-        return res.status(401).json({
-            message : "Unauthorized user."
-        })
-    }
-
-    let user;
-    try{
-        user = jwt.verify(token , process.env.JWT_KEY);
-    }catch(err){
-        return res.status(401).json({
-            message : "invalid token"
-        })
-    }
+    const user = req.user;
 
     const posts = await postModel.find({
         user : user.id,
@@ -82,24 +59,9 @@ async function userPosts(req , res) {
 
 // /api/posts/postDetails/:id
 async function postDetails(req , res){
-    const token = req.cookies.token;
+    
 
-    if(!token){
-        return res.status(404).json({
-            message : "token not found"
-        })
-    }
-
-    let user;
-    try{
-        user = jwt.verify(token , process.env.JWT_KEY);
-    }catch(err){
-        return res.status(401).json({
-            message : "unautorized user."
-        })
-    }
-
-    const userId = user.id;
+    const userId = req.user.id;
     const postUser = await postModel.findOne({
         _id : req.params.id
     })
