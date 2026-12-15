@@ -30,7 +30,8 @@ async function register_ctrl(req , res){
     });
 
     const token = jwt.sign({
-        id : user._id
+        id : user._id,
+        username : user.username
     },
     process.env.JWT_KEY);
 
@@ -70,7 +71,8 @@ async function login_ctrl(req , res) {
     }
 
     const token = jwt.sign({
-        id : doesUserExist.id
+        id : doesUserExist.id,
+        username : doesUserExist.username
     },
     process.env.JWT_KEY);
 
