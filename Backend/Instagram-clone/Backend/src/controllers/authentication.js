@@ -90,7 +90,29 @@ async function login_ctrl(req , res) {
     });
 }
 
+
+async function getme_ctrl(req , res){
+    const userId = req.user.id;
+
+    // console.log(userId);
+    // console.log(req);
+
+    const user = await userModel.findById(userId);
+
+    if(!user){
+        return res.status(404).json({
+            message : "user not found"
+        })
+    }
+
+    res.status(200).json({
+        message : "user found",
+        user
+    })
+}
+
 module.exports = {
     register_ctrl,
-    login_ctrl
+    login_ctrl,
+    getme_ctrl
 }

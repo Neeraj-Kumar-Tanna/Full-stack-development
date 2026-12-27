@@ -10,10 +10,17 @@ const upload = multer({
     storage : multer.memoryStorage(),
 })
 
-postRoute.post("/" , upload.single("photo"),tokenValidation,  postCtrls.uploadPost);
+postRoute.post("/create-post" , upload.single("photo"),tokenValidation,  postCtrls.uploadPost);
 
 postRoute.get("/myposts" ,tokenValidation ,  postCtrls.userPosts);
 
 postRoute.get("/postDetails/:id" ,tokenValidation, postCtrls.postDetails);
+
+postRoute.post("/like/:postId" , tokenValidation , postCtrls.postLike);
+
+postRoute.post("/unlike/:postId" , tokenValidation , postCtrls.postUnlike);
+
+// /api/post/feed
+postRoute.get("/feed" , tokenValidation , postCtrls.getFeed);
 
 module.exports = postRoute;

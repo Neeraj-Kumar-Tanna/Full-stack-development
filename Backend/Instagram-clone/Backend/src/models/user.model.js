@@ -13,7 +13,7 @@ const userSchema = mongoose.Schema({
     bio : String,
     profile_pic : {
         type : String,
-        default : "---"
+        default : "https://i.pinimg.com/474x/b3/6f/1a/b36f1a1a1c5948774a80a829f0227a8d.jpg", 
     }
 });
 
