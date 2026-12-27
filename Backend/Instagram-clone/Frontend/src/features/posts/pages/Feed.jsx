@@ -6,22 +6,11 @@ import Navbar from '../components/Navbar';
 
 const Feed = () => {
 
-  const {loading , feed , FeedHandler} = usePost();
-
-
-  
-  
-  
+  const {loading , feed , FeedHandler , handleLikePost , handleUnlikePost} = usePost();
 
   async function getfeed(){
     const data = await FeedHandler();
-    // console.log(data);
   }
-
-  // if(loading){
-  //   return <main><h1>Loading feed....</h1></main>
-  // }
-
 
   useEffect(()=>{
     console.log("first render");
@@ -36,6 +25,8 @@ const Feed = () => {
     return <h1>feed loading....</h1>
   }
 
+  console.log(feed);
+
   return (
     <main>
       <Navbar />
@@ -43,9 +34,8 @@ const Feed = () => {
     <div className='feed-page'>
       {
         feed.map((post)=>{
-
-          return <Post post={post} />
-          // return <h1>{post.user.username}</h1>
+          // console.log(post);
+          return <Post post={post}  FeedHandler={FeedHandler} handleLikePost={handleLikePost} handleUnlikePost={handleUnlikePost} />
         })
         
       }

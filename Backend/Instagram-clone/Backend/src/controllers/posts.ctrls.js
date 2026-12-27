@@ -184,8 +184,6 @@ async function getFeed(req , res) {
 
         post.isLiked = Boolean(isLiked)
 
-        console.log(post);
-
         return post;
     }));
 

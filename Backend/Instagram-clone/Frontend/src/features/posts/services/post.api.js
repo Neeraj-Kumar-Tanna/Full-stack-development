@@ -17,3 +17,22 @@ export async function createPost(formdata){
     // const response = await api.post("/create-post" , formdata);
     // return response.data;
 }
+
+export async function likePost(postId) {
+    try{
+        return await api.post("/like/"+postId);
+    }
+    catch(err){
+        console.log(err);
+    }
+}
+
+export async function unlikePost(postId) {
+    try{
+        return await api.post("/unlike/"+postId);
+    }
+    catch(err){
+        console.log(err);
+    }
+}
+

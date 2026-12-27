@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { PostContext } from "../post.context";
-import { createPost, feedAPI } from "../services/post.api";
+import { createPost, feedAPI, likePost, unlikePost } from "../services/post.api";
 import {useNavigate} from 'react-router-dom'
 
 
@@ -29,10 +29,26 @@ export function usePost(){
         // }
     }
 
+    async function handleLikePost(postId){
+
+        await likePost(postId);
+        await FeedHandler();
+
+    }
+
+    async function handleUnlikePost(postId) {
+
+        await unlikePost(postId);
+        await FeedHandler();
+
+    }
+
     return ({
         loading ,
         feed,
         FeedHandler,
-        CreatePost
+        CreatePost,
+        handleLikePost,
+        handleUnlikePost
     })
 }
