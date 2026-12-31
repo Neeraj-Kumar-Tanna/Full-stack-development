@@ -1,20 +1,22 @@
 import React from 'react'
+import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './AppRoutes'
 import { AuthProvider } from './features/auth/auth.context'
 import { PostProvider } from './features/posts/post.context'
+import { RelationProvider } from './features/followers/relation.context'
 
 
 const App = () => {
   return (
-    <div>
-
-      
+    <BrowserRouter>
       <AuthProvider>
         <PostProvider>
-          <AppRoutes/>
+          <RelationProvider>
+            <AppRoutes />
+          </RelationProvider>
         </PostProvider>
       </AuthProvider>
-    </div>
+    </BrowserRouter>
   )
 }
 

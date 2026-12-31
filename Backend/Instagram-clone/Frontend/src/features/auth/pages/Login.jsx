@@ -1,20 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import '../styles/form.scss'
 import { useAuth } from '../hooks/useAuth';
-import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
-    const { loginHandler, loading  , user } = useAuth();
-
-    const navigate = useNavigate();
-
-    useEffect(() => {
-      console.log("user " , user);
-    }, [user])
+    const { loginHandler, loading } = useAuth();
 
     if (loading) {
       return <h1>Loading login...</h1>;
@@ -23,10 +16,7 @@ const Login = () => {
     async function submitHandler(e){
         e.preventDefault();
         
-        await loginHandler({username , password})
-          .then(()=>{
-            navigate("/feed");
-          })
+        await loginHandler({username , password});
 
         setPassword("");
         setUsername("");
@@ -45,14 +35,19 @@ const Login = () => {
       >
         <h2>Login</h2>
         <input 
-            onInput={(e)=>setUsername(e.target.value)}
+            onChange={(e)=>setUsername(e.target.value)}
             value={username}
             type="text" 
-            placeholder='enter Username'/>
+            placeholder='enter Username'
+            autoComplete='username'
+            required />
         <input 
-            onInput={(e)=>setPassword(e.target.value)}
+            onChange={(e)=>setPassword(e.target.value)}
             value={password}
-            type="text" placeholder='enter Password'/>
+            type="password"
+            placeholder='enter Password'
+            autoComplete='current-password'
+            required />
         <button>Login</button>
       </form>
     </div>

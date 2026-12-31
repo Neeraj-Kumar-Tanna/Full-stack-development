@@ -2,15 +2,15 @@ const mongoose = require("mongoose");
 
 const followerSchema = mongoose.Schema({
     follower :{
-        type : String,
-        // type : mongoose.Schema.Types.ObjectId,
-        // ref : "users",
+        // type : String,
+        type : mongoose.Schema.Types.ObjectId,
+        ref : "users",
         required : true,
     },
     following : {
-        type:String,
-        // type : mongoose.Schema.Types.ObjectId,
-        // ref : "users",
+        // type:String,
+        type : mongoose.Schema.Types.ObjectId,
+        ref : "users",
         required : true
     }
 },{

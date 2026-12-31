@@ -14,7 +14,7 @@ async function tokenValidation(req , res , next){
     try{
         decode = await jwt.verify(token , process.env.JWT_KEY);
     }catch(err){
-        return res.status.json({
+        return res.status(401).json({
             message : "Unauthorized user"
         })
     }

@@ -1,0 +1,45 @@
+.user-comp{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: .3rem;
+    border-radius: .7rem;
+    gap: .75rem;
+    background-color: rgb(215, 210, 210);
+    color: #222;
+    margin-bottom: .3rem;
+    
+    .user-data{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: .5rem;
+        min-width: 0;
+        
+        img{
+            height: 3rem;
+            width: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        p{
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    button{
+        min-height: 1.75rem;
+        padding-inline: .65rem;
+        border-radius: 1rem;
+        border: 0;
+        cursor: pointer;
+    }
+
+    button:disabled{
+        cursor: default;
+    }
+}

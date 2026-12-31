@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcrypt");
 
 const userModel = require("../models/user.model");
 
@@ -19,7 +19,7 @@ async function register_ctrl(req , res){
         return res.status(409).json(doesUserExist.email === email ? "user already exists with that Email" : "user already exists with that username" );
     }
 
-    const hash_pass = crypto.createHash("sha256").update(password).digest("hex");
+    const hash_pass = await bcrypt.hash(password , 10);
 
     const user = await userModel.create({
         "username" : username,
@@ -52,11 +52,16 @@ async function register_ctrl(req , res){
 
 async function login_ctrl(req , res) {
     const {email , username , password} = req.body;
+    const identifier = (username || email || "").trim();
+
+    if (!identifier || typeof password !== "string" || !password) {
+        return res.status(400).json({ message: "username/email and password are required" });
+    }
 
     const doesUserExist = await userModel.findOne({
         $or : [
-            {email},
-            {username}
+            {email: identifier},
+            {username: identifier}
         ]
     });
 
@@ -64,9 +69,24 @@ async function login_ctrl(req , res) {
         return res.status(404).json("user not found");
     }
 
-    const hash_password = crypto.createHash("sha256").update(password).digest("hex");
+    const storedPassword = doesUserExist.password || "";
+    const isBcryptHash = /^\$2[aby]\$\d{2}\$/.test(storedPassword);
+    let passwordMatches = false;
 
-    if(hash_password != doesUserExist.password){
+    if (isBcryptHash) {
+        passwordMatches = await bcrypt.compare(password, storedPassword);
+    } else if (/^[a-f\d]{64}$/i.test(storedPassword)) {
+        const legacyHash = crypto.createHash("sha256").update(password).digest();
+        const storedHash = Buffer.from(storedPassword, "hex");
+        passwordMatches = crypto.timingSafeEqual(legacyHash, storedHash);
+
+        if (passwordMatches) {
+            doesUserExist.password = await bcrypt.hash(password, 10);
+            await doesUserExist.save();
+        }
+    }
+
+    if (!passwordMatches) {
         return res.status(401).json("invalid password");
     }
 

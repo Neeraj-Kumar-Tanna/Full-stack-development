@@ -3,6 +3,7 @@ import { usePost } from '../hooks/usePost'
 import Post from '../components/Post';
 import "../style/feed-page.scss"
 import Navbar from '../components/Navbar';
+import UserRelation from '../../followers/pages/UserRelation';
 
 const Feed = () => {
 
@@ -28,18 +29,19 @@ const Feed = () => {
   console.log(feed);
 
   return (
-    <main>
+    <main className='feed-page-main'>
       <Navbar />
-      
-    <div className='feed-page'>
-      {
-        feed.map((post)=>{
-          // console.log(post);
-          return <Post post={post}  FeedHandler={FeedHandler} handleLikePost={handleLikePost} handleUnlikePost={handleUnlikePost} />
-        })
-        
-      }
-    </div>
+      <div className='UserAndFeed'>
+        <UserRelation />
+        <div className='feed-page'>
+          {
+            feed.map((post)=>{
+              return <Post post={post}  FeedHandler={FeedHandler} handleLikePost={handleLikePost} handleUnlikePost={handleUnlikePost} />
+            })
+            
+          }
+        </div>
+      </div>
     </main>
   )
 }
