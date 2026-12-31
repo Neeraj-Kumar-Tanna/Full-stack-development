@@ -1,10 +1,12 @@
 .post{
-    max-width: 600px;
+    width: 100%;
+    max-width: 680px;
     // height: 30rem;
     display: flex;
     flex-direction: column;
     gap: .4rem;
-    background-color: rgb(211, 211, 205);
+    background-color: #fff;
+    color: #292524;
     padding-block: 1rem;
     padding-inline: .7rem;
     border-radius: .5rem;
@@ -23,7 +25,7 @@
     }
 
     .post-img{
-        max-width: 300px;
+        max-width: 100%;
         width: 100%;
     }
 
@@ -37,6 +39,14 @@
             color:  rgb(209, 62, 62);
             // background-color: red;
             overflow: hidden;
+        }
+
+        .icon:not(.like){
+            color: #78716c;
+
+            &:hover{
+                color: #c6535d;
+            }
         }
     }
 }

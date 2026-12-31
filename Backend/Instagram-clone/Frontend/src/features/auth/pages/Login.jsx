@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import '../styles/form.scss'
 import { useAuth } from '../hooks/useAuth';
+import { Link } from 'react-router-dom'
 
 const Login = () => {
 
@@ -49,6 +50,7 @@ const Login = () => {
             autoComplete='current-password'
             required />
         <button>Login</button>
+        <p className='auth-switch'>Don't have an account? <Link to='/register'>Create an account</Link></p>
       </form>
     </div>
   )

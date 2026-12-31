@@ -4,7 +4,7 @@
     min-height: 0;
     flex-shrink: 0;
 
-    background-color: rgb(47, 46, 46);
+    background-color: #fff;
     display: flex;
     flex-direction: column;
     gap: 3rem;
@@ -13,5 +13,50 @@
     padding-inline: 1rem;
 
     overflow-y: auto;
+
+    .relation-section{
+        h2{
+            color: #292524;
+
+            span{
+                color: #78716c;
+            }
+        }
+    }
+
+    .relation-empty{
+        color: #78716c;
+    }
+
+    .relation-loading{
+        color: #52647a;
+    }
+
+    .relation-error{
+        color: #b91c1c;
+    }
+
+    .user-comp{
+        background-color: #f1f0ee;
+        color: #292524;
+
+        &:hover{
+            background-color: #eae8e5;
+        }
+
+        button{
+            background-color: #c6535d;
+            color: #fff;
+
+            &:hover:not(:disabled){
+                background-color: #b54750;
+            }
+
+            &:disabled{
+                background-color: #e7e5e4;
+                color: #78716c;
+            }
+        }
+    }
 }
 

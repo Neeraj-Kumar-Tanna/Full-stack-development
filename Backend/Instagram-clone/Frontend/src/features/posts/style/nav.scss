@@ -5,4 +5,15 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    background-color: #fff;
+    color: #292524;
+
+    .button{
+        background-color: #c6535d;
+        color: #fff;
+
+        &:hover{
+            background-color: #b54750;
+        }
+    }
 }

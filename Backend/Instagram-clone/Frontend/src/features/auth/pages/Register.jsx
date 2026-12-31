@@ -3,7 +3,7 @@ import '../styles/form.scss'
 import axios from 'axios'
 import { register } from '../services/auth.api'
 import { useAuth } from '../hooks/useAuth'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const Register = () => {
   const [username, setUsername] = useState('')
@@ -81,6 +81,7 @@ const Register = () => {
         />
 
         <button>Register</button>
+        <p className='auth-switch'>Already have an account? <Link to='/login'>Log in</Link></p>
       </form>
     </div>
   )

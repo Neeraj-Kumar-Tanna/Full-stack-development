@@ -43,4 +43,18 @@
       background-color: #4338ca;
     }
   }
+
+  .auth-switch {
+    color: #57534e;
+    text-align: center;
+
+    a {
+      color: #4f46e5;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
 }

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import "../../../shared/style/button.scss"
 import { usePost } from '../hooks/usePost';
 import { useNavigate } from 'react-router-dom';
+import "../style/create-post.scss"
 // import { createPost } from '../services/post.api';
 
 const CreatePost = () => {
@@ -35,22 +36,31 @@ const CreatePost = () => {
   }
 
   return (
-    <div>
-      <form 
-        onSubmit={submitHandler}
-        >
-          <input 
-            value={caption}
-            onChange={(e)=>setCaption(e.target.value)}
-            type="text" 
-            placeholder='Enter caption'/>
-          <input 
-            
-            onChange={(e)=>setFile(e.target.files[0])}
-            type="file" />
-          <button className='button'>Submit</button>
-        </form>
-    </div>
+    <main className='create-post-page'>
+      <form className='create-post-form' onSubmit={submitHandler}>
+        <h1>Create a post</h1>
+        <label className='create-post-caption-label' htmlFor='post-caption'>Caption</label>
+        <input
+          id='post-caption'
+          className='create-post-caption'
+          value={caption}
+          onChange={(e) => setCaption(e.target.value)}
+          type='text'
+          placeholder='Write a caption'
+        />
+        <div className='create-post-upload'>
+          <input
+            id='post-photo'
+            className='create-post-file-input'
+            onChange={(e) => setFile(e.target.files[0])}
+            type='file'
+          />
+          <label className='create-post-file-label' htmlFor='post-photo'>Choose a photo</label>
+          <span className='create-post-file-name'>{file?.name || 'No photo selected'}</span>
+        </div>
+        <button className='button' type='submit'>Create post</button>
+      </form>
+    </main>
   )
 }
 
